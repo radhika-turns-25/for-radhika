@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday Baby</title>
+<meta name="claude:search" content="A private birthday surprise page that is locked behind a countdown and a secret word. It shows a cherry and gold countdown to midnight with a wax seal, then asks for the secret word to open. Like a sealed digital birthday card.">
+<meta property="og:title" content="Happy Birthday Baby">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Pinyon+Script&family=Playfair+Display:wght@600;900&display=swap" rel="stylesheet">
+<style data-lock>
+:root{--cherry:#8b1a2b;--wine:#5e0f1b;--gold:#b8924f;--gold2:#e6cf9c;--ink:#2a1f20;--soft:#6b5d5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#fff;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#lock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(120% 70% at 50% 0%,#fff 55%,#fbf3ef 100%);transition:opacity .9s ease,transform .9s ease}
+#lock.gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.top{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:22px;right:22px;display:flex;justify-content:space-between;
+  font:italic 500 15px "Cormorant Garamond",serif;color:var(--cherry);border-bottom:1px solid #e9dcc4;padding-bottom:10px}
+.seal{width:112px;height:112px;filter:drop-shadow(0 10px 18px rgba(94,15,27,.28));animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}}
+h1{font:400 min(15vw,64px)/1.05 "Pinyon Script",cursive;color:var(--cherry);margin:18px 0 4px}
+.lead{font:italic 500 20px/1.35 "Cormorant Garamond",serif;color:var(--soft);margin:0 0 26px}
+.clock{display:flex;gap:10px;justify-content:center}
+.unit{width:min(24vw,104px);padding:14px 0 10px;border-radius:16px;background:linear-gradient(170deg,#9a2234,#6a1020);color:#fff3df;
+  box-shadow:0 14px 30px rgba(94,15,27,.25),inset 0 0 0 1px rgba(230,207,156,.35);position:relative}
+.unit::before{content:"";position:absolute;inset:5px;border:1px solid rgba(230,207,156,.35);border-radius:12px;pointer-events:none}
+.unit b{display:block;font:900 min(11vw,46px)/1 "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums}
+.unit span{display:block;margin-top:6px;font:600 11px Manrope,sans-serif;color:var(--gold2);letter-spacing:.08em}
+.colon{align-self:center;font:900 28px "Playfair Display",serif;color:var(--gold)}
+.when{margin:20px 0 0;font:600 13px Manrope,sans-serif;color:var(--soft)}
+.when i{font-style:normal;color:var(--gold)}
+form{display:none;width:min(100%,340px);margin-top:4px}
+.open form{display:block}.open .clock,.open .when{display:none}
+.open .lead{margin-bottom:20px}
+label{display:block;font:italic 500 19px "Cormorant Garamond",serif;color:var(--soft);margin-bottom:10px}
+input[type=password]{width:100%;font:16px Manrope,sans-serif;padding:15px 18px;border-radius:14px;border:1.5px solid #e2cfc9;background:#fff;color:var(--ink);text-align:center;outline:none}
+input[type=password]:focus{border-color:var(--cherry);box-shadow:0 0 0 4px rgba(139,26,43,.12)}
+.hint{margin:10px 4px 0;font:italic 500 16px/1.35 "Cormorant Garamond",serif;color:var(--soft)}
+.hint b{font:700 12px Manrope,sans-serif;color:var(--gold);font-style:normal;letter-spacing:.04em}
+button{margin-top:12px;width:100%;min-height:52px;border:0;border-radius:999px;font:700 16px Manrope,sans-serif;color:var(--wine);
+  background:linear-gradient(160deg,#f3e3bf,#cfa865);box-shadow:0 10px 22px rgba(94,15,27,.22);cursor:pointer}
+button:disabled{opacity:.6}
+.rem{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;color:var(--soft)}
+.rem input{width:18px;height:18px;accent-color:var(--cherry)}
+.err{min-height:20px;margin:12px 0 0;font:600 14px Manrope,sans-serif;color:var(--cherry)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:-30px;width:14px;height:14px;opacity:0;animation:rise linear infinite}
+.hearts i::before,.hearts i::after{content:"";position:absolute;width:9px;height:14px;border-radius:9px 9px 0 0;background:currentColor;top:0}
+.hearts i::before{left:5px;transform:rotate(-45deg);transform-origin:0 100%}
+.hearts i::after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.seal,.hearts i{animation:none}.hearts{display:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main id="lock">
+  <div class="top"><span>Special edition</span><span>Volume twenty-five</span></div>
+  <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><radialGradient id="wx" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b52a40"/><stop offset=".6" stop-color="#8b1a2b"/><stop offset="1" stop-color="#5e0f1b"/></radialGradient></defs>
+    <path d="M60 4c9 0 12 7 20 9s15-2 20 5 0 13 4 20 11 9 11 18-7 11-9 19 2 15-5 20-13 0-20 4-9 11-21 11-12-7-20-9-15 2-20-5 0-13-4-20S5 65 5 56s7-11 9-19-2-15 5-20 13 0 20-4S51 4 60 4z" fill="url(#wx)"/>
+    <circle cx="60" cy="60" r="36" fill="none" stroke="#5e0f1b" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="60" cy="60" r="31" fill="none" stroke="#e6cf9c" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M60 78 l-16-16 a9.5 9.5 0 0 1 16-11 a9.5 9.5 0 0 1 16 11z" fill="#e6cf9c" fill-opacity=".9"/>
+    <path d="M30 34a40 40 0 0 1 22-14" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1>For Radhika</h1>
+  <p class="lead" id="lead">Something special opens at midnight</p>
+  <div class="clock" id="clock" role="timer" aria-live="off">
+    <div class="unit"><b id="h">--</b><span>hours</span></div><div class="colon">:</div>
+    <div class="unit"><b id="m">--</b><span>minutes</span></div><div class="colon">:</div>
+    <div class="unit"><b id="s">--</b><span>seconds</span></div>
+  </div>
+  <p class="when">Opens <i>21 December, 12:00 am</i> India time</p>
+  <form id="f" autocomplete="off">
+    <label for="pw">Enter the secret words</label>
+    <input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="hint" required>
+    <p class="hint" id="hint"><b>Hint:</b> the phrase I say the most… the one you want to hear, and the one that makes you angry when I say it.</p>
+    <button id="go" type="submit">Open with love</button>
+    <label class="rem"><input id="rem" type="checkbox" checked> Remember on this phone</label>
+    <p class="err" id="err" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+{
+  const SALT=new Uint8Array("9b1edf89e2f47a7b00df774889dd5568".match(/../g).map(h=>parseInt(h,16))),ITER=600000,KEY="hbb-key";
+  const OPEN_AT=Date.UTC(2026,11,20,18,30,0); /* 21 Dec 2026, 00:00 India time (UTC+5:30) */
+  const $=i=>document.getElementById(i),lock=$("lock"),err=$("err");
+  const pad=n=>String(n).padStart(2,"0");
+
+  /* floating hearts */
+  $("hearts").innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;color:${i%3?"#c9475c":"#d8b77a"};animation-duration:${9+(i*7)%8}s;animation-delay:-${(i*13)%12}s"></i>`).join("");
+
+  /* countdown */
+  let t=0;
+  const tick=()=>{const left=OPEN_AT-Date.now();
+    if(left<=0||location.hash==="#preview"){if(!lock.classList.contains("open")){lock.classList.add("open");$("lead").textContent="It\u2019s your birthday, my love \u2665";tryRemembered()}clearInterval(t);return}
+    const sec=Math.floor(left/1000);$("h").textContent=pad(Math.floor(sec/3600));$("m").textContent=pad(Math.floor(sec/60)%60);$("s").textContent=pad(sec%60)};
+  tick();t=setInterval(tick,1000);
+  addEventListener("hashchange",tick);
+
+  /* decryption */
+  const te=new TextEncoder(),td=new TextDecoder();
+  const derive=async pw=>crypto.subtle.deriveKey({name:"PBKDF2",salt:SALT,iterations:ITER,hash:"SHA-256"},
+    await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},true,["decrypt"]);
+  const get=async p=>new Uint8Array(await (await fetch(p,{cache:"no-store"})).arrayBuffer());
+  const dec=(key,b)=>crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12));
+
+  async function unlock(key){
+    const payload=JSON.parse(td.decode(await dec(key,await get("d/site.bin")))); /* throws if the word is wrong */
+    $("go").textContent="Unwrapping your surprise\u2026";
+    const m=payload.manifest,urls={};
+    await Promise.all(Object.entries(m.files).map(async([name,p])=>{urls[name]=URL.createObjectURL(new Blob([await dec(key,await get(p))],{type:m.types[name]}))}));
+    window.__media=urls;
+    let html=payload.html;
+    for(const[name,u]of Object.entries(urls))html=html.split('"'+name+'"').join('"'+u+'"');
+    return html;
+  }
+  function mount(html){
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    lock.classList.add("gone");
+    setTimeout(()=>{
+      document.title=doc.title||document.title;
+      document.head.querySelectorAll("[data-lock]").forEach(e=>e.remove());
+      for(const n of [...doc.head.children])if(n.tagName!=="SCRIPT"&&n.tagName!=="TITLE")document.head.appendChild(document.importNode(n,true));
+      const body=document.importNode(doc.body,true),scripts=[...body.querySelectorAll("script")];
+      scripts.forEach(s=>s.remove());document.body.replaceWith(body);window.scrollTo(0,0);
+      for(const s of scripts){const n=document.createElement("script");for(const a of s.attributes)n.setAttribute(a.name,a.value);n.textContent=s.textContent;document.body.appendChild(n)}
+    },850);
+  }
+  async function tryRemembered(){
+    let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+    if(!raw)return;
+    try{$("go").disabled=true;$("go").textContent="Opening\u2026";
+      const key=await crypto.subtle.importKey("raw",Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
+      mount(await unlock(key))}
+    catch(e){try{localStorage.removeItem(KEY)}catch(_){};$("go").disabled=false;$("go").textContent="Open with love"}
+  }
+  $("f").addEventListener("submit",async e=>{
+    e.preventDefault();const pw=$("pw").value.toLowerCase().replace(/[^a-z]/g,"");if(!pw)return;
+    err.textContent="";$("go").disabled=true;$("go").textContent="Checking\u2026";
+    try{
+      if(!window.crypto?.subtle)throw new Error("nocrypto");
+      /* capitals, spaces and apostrophes don't matter, and I'm = I am */
+      const tries=[pw];if(/^im./.test(pw))tries.push("iam"+pw.slice(2));
+      let key,html,last;
+      for(const c of tries){try{key=await derive(c);html=await unlock(key);break}catch(x){last=x;key=null}}
+      if(!key)throw last;
+      if($("rem").checked){try{localStorage.setItem(KEY,btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",key)))))}catch(_){}}
+      mount(html);
+    }catch(x){
+      $("go").disabled=false;$("go").textContent="Open with love";
+      err.textContent=x.message==="nocrypto"?"Please open this link in Safari or Chrome.":"That\u2019s not it, Puchu \u2665 try again";
+      $("f").classList.remove("shake");void $("f").offsetWidth;$("f").classList.add("shake");$("pw").select();
+    }
+  });
+}
+</script>
+</body>
+</html>
