@@ -101,10 +101,9 @@ button:disabled{opacity:.6}
   /* countdown */
   let t=0;
   const tick=()=>{const left=OPEN_AT-Date.now();
-    if(left<=0||location.hash==="#preview"){if(!lock.classList.contains("open")){lock.classList.add("open");$("lead").textContent="It\u2019s your birthday, my love \u2665";tryRemembered()}clearInterval(t);return}
+    if(left<=0){if(!lock.classList.contains("open")){lock.classList.add("open");$("lead").textContent="It\u2019s your birthday, my love \u2665";tryRemembered()}clearInterval(t);return}
     const sec=Math.floor(left/1000);$("h").textContent=pad(Math.floor(sec/3600));$("m").textContent=pad(Math.floor(sec/60)%60);$("s").textContent=pad(sec%60)};
   tick();t=setInterval(tick,1000);
-  addEventListener("hashchange",tick);
 
   /* decryption */
   const te=new TextEncoder(),td=new TextDecoder();
